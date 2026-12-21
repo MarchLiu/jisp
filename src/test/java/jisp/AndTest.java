@@ -1,7 +1,6 @@
 package jisp;
 
 import jisp.ast.*;
-import jisp.parsers.Parser;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -16,7 +15,7 @@ import java.io.EOFException;
  */
 public class AndTest {
     private final Env env;
-    private final Parser parser = new Parser();
+    private final Jisp jisp = new Jisp();
 
     public AndTest() {
         env = new Env();
@@ -39,10 +38,10 @@ public class AndTest {
     }
 
     @Test
-    public void testXAndY() throws Throwable {
-        Assert.assertEquals(true, env.eval(parser.parse("(and (> 1 0) (> 2 1))")));
-        Assert.assertEquals(false, env.eval(parser.parse("(and (> 1 0) (< 2 1))")));
-        Assert.assertEquals(false, env.eval(parser.parse("(and (> 0 0) (> 2 1))")));
+    public void testXAndY() throws Exception {
+        Assert.assertEquals(true, env.eval(jisp.read("(and (> 1 0) (> 2 1))")));
+        Assert.assertEquals(false, env.eval(jisp.read("(and (> 1 0) (< 2 1))")));
+        Assert.assertEquals(false, env.eval(jisp.read("(and (> 0 0) (> 2 1))")));
 
     }
 }

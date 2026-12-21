@@ -1,7 +1,6 @@
 package jisp;
 
 import jisp.ast.*;
-import jisp.parsers.Parser;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -16,7 +15,7 @@ import java.io.EOFException;
  */
 public class LetTest {
     private final Env env;
-    private final Parser parser = new Parser();
+    private final Jisp jisp = new Jisp();
 
     public LetTest() {
         env = new Env();
@@ -31,7 +30,7 @@ public class LetTest {
     }
 
     @Test
-    public void testLet() throws Throwable {
-        Assert.assertEquals(6.28, env.eval(parser.parse("(let (pi 3.14 step 2) (* pi step))")));
+    public void testLet() throws Exception {
+        Assert.assertEquals(6.28, env.eval(jisp.read("(let (pi 3.14 step 2) (* pi step))")));
     }
 }

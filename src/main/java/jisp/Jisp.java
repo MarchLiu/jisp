@@ -3,6 +3,8 @@ package jisp;
 import jisp.ast.*;
 import jisp.parsers.Parser;
 
+import jaskell.parsec.ParsecException;
+
 import java.io.EOFException;
 
 /**
@@ -46,11 +48,19 @@ public class Jisp extends Env {
         return parser;
     }
 
-    public Object read(String source) throws Throwable {
-        return parser.parse(source);
+    public Object read(String source) throws EOFException, ParserException {
+        try {
+            return parser.parse(source);
+        } catch (Error e) {
+            throw e;
+        } catch (EOFException | ParserException | ParsecException e) {
+            throw e;
+        } catch (Throwable t) {
+            throw new ParserException(String.format("parse [%s] error [%s]", source, t.getMessage()), t);
+        }
     }
 
-    public Object parse(String source) throws Throwable {
+    public Object parse(String source) throws EOFException, ParserException {
         Object element = read(source);
         return this.eval(element);
     }

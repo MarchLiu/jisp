@@ -1,7 +1,6 @@
 package jisp;
 
 import jisp.ast.*;
-import jisp.parsers.Parser;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -25,17 +24,16 @@ public class DefTest {
         env.put("/", new Divide());
     }
 
-    private final Parser parser = new Parser();
 
     @Test
-    public void testBasic() throws Throwable {
+    public void testBasic() throws Exception {
         parse("(def pi 3.14)");
         Object result = parse("(* pi 2)");
         Assert.assertEquals(6.28d, result);
     }
 
-    public Object parse(String source) throws Throwable {
-        Object ast =  parser.parse(source);
+    public Object parse(String source) throws Exception {
+        Object ast = new Jisp().read(source);
         if (ast instanceof Element){
             return ((Element) ast).eval(env);
         } else {

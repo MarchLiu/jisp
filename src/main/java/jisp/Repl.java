@@ -2,9 +2,9 @@ package jisp;
 
 import jaskell.parsec.ParsecException;
 import jisp.ast.*;
-import jisp.parsers.Parser;
 
 import java.io.BufferedReader;
+import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
@@ -32,26 +32,24 @@ public class Repl {
     }
 
     private static final String prmt = ">> ";
-    private static final Parser parser = new Parser();
-    public static void main(String[] args) throws IOException, Throwable {
+    private static final Jisp jisp = new Jisp();
+    public static void main(String[] args) throws IOException {
         while (true) {
             System.out.print(prmt);
             BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
             String line = reader.readLine();
             try {
-                Object data = parser.parse(line);
+                Object data = jisp.read(line);
                 if(data instanceof Element) {
                     data = ((Element)data).eval(env);
                 }
                 System.out.println(data);
-            } catch (Throwable err) {
-                if (err instanceof ParsecException) {
-                    System.out.println(String.format("invalid syntax [%s] error [%s]", line, err.getMessage()));
-                } else if (err instanceof ParserException) {
-                    System.out.println(String.format("eval [%s] error [%s]", line, err.getMessage()));
-                } else {
-                    throw err;
-                }
+            } catch (ParsecException err) {
+                System.out.println(String.format("invalid syntax [%s] error [%s]", line, err.getMessage()));
+            } catch (EOFException err) {
+                System.out.println(String.format("invalid syntax [%s] error [%s]", line, err.getMessage()));
+            } catch (ParserException err) {
+                System.out.println(String.format("eval [%s] error [%s]", line, err.getMessage()));
             }
         }
     }

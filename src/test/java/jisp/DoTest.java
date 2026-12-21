@@ -1,7 +1,6 @@
 package jisp;
 
 import jisp.ast.*;
-import jisp.parsers.Parser;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -16,7 +15,7 @@ import java.io.EOFException;
  */
 public class DoTest {
     private final Env env;
-    private final Parser parser = new Parser();
+    private final Jisp jisp = new Jisp();
 
     public DoTest() {
         env = new Env();
@@ -30,8 +29,8 @@ public class DoTest {
     }
 
     @Test
-    public void testDo() throws Throwable {
-        Assert.assertEquals(2.0, env.eval(parser.parse("(do (+ 7 5) (- 3 1))")));
-        Assert.assertEquals(2.14, env.eval(parser.parse("(do (def pi 3.14) (+ 7 5) (- pi 1))")));
+    public void testDo() throws Exception {
+        Assert.assertEquals(2.0, env.eval(jisp.read("(do (+ 7 5) (- 3 1))")));
+        Assert.assertEquals(2.14, env.eval(jisp.read("(do (def pi 3.14) (+ 7 5) (- pi 1))")));
     }
 }
