@@ -33,7 +33,7 @@ public class Repl {
 
     private static final String prmt = ">> ";
     private static final Parser parser = new Parser();
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException, Throwable {
         while (true) {
             System.out.print(prmt);
             BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
@@ -44,10 +44,14 @@ public class Repl {
                     data = ((Element)data).eval(env);
                 }
                 System.out.println(data);
-            } catch (ParsecException err) {
-                System.out.println(String.format("invalid syntax [%s] error [%s]", line, err.getMessage()));
-            } catch (ParserException err) {
-                System.out.println(String.format("eval [%s] error [%s]", line, err.getMessage()));
+            } catch (Throwable err) {
+                if (err instanceof ParsecException) {
+                    System.out.println(String.format("invalid syntax [%s] error [%s]", line, err.getMessage()));
+                } else if (err instanceof ParserException) {
+                    System.out.println(String.format("eval [%s] error [%s]", line, err.getMessage()));
+                } else {
+                    throw err;
+                }
             }
         }
     }

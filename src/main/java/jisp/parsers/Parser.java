@@ -18,7 +18,7 @@ import static jaskell.parsec.common.Combinator.choice;
  */
 public class Parser implements Parsec<Character, Object> {
     @Override
-    public Object parse(State<Character> s) throws EOFException, ParsecException {
+    public Object parse(State<Character> s) throws Throwable {
         var parser = choice(attempt(new QuoteParser()),
                 attempt(new ExprParser()),
                 attempt(new NumberParser()),

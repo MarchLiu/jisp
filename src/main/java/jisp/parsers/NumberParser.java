@@ -19,7 +19,7 @@ import static jaskell.parsec.common.Txt.*;
 public class NumberParser implements Parsec<Character, Object> {
     private final Parsec<Character, String> parser = decimal();
     @Override
-    public NumberElement parse(State<Character> s) throws EOFException, ParsecException {
+    public NumberElement parse(State<Character> s) throws Throwable {
         var data = parser.parse(s);
         return new NumberElement(Double.parseDouble(data));
     }

@@ -36,14 +36,14 @@ public class CondTest {
     }
 
     @Test
-    public void testEquals() throws EOFException, ParserException {
+    public void testEquals() throws Throwable {
         Assert.assertEquals(1.0d, ((Element)parser.parse("(cond (== 5 5) 1 0)")).eval(env));
         Assert.assertEquals(6.28d,
                 env.eval(parser.parse("(cond (== 5.1 5) 1 (!= 3.14 3.14) 2 (* 2 3.14))")));
     }
 
     @Test
-    public void testGreat() throws EOFException, ParserException {
+    public void testGreat() throws Throwable {
         Assert.assertEquals(25.0d, ((Element)parser.parse("(cond (> 5.1 5) (* 5 5) 0)")).eval(env));
         Assert.assertEquals(25.5d,
                 env.eval(parser.parse("(cond (> 5.1 5.1) (* 5.1 5.1) (> 5.1 5) (* 5.1 5) 0)")));

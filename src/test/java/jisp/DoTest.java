@@ -30,7 +30,7 @@ public class DoTest {
     }
 
     @Test
-    public void testDo() throws EOFException, ParserException {
+    public void testDo() throws Throwable {
         Assert.assertEquals(2.0, env.eval(parser.parse("(do (+ 7 5) (- 3 1))")));
         Assert.assertEquals(2.14, env.eval(parser.parse("(do (def pi 3.14) (+ 7 5) (- pi 1))")));
     }

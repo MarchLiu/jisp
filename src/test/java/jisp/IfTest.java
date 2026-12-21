@@ -38,20 +38,20 @@ public class IfTest {
     }
 
     @Test
-    public void testEquals() throws EOFException, ParserException {
+    public void testEquals() throws Throwable {
         Assert.assertEquals(1.0d, ((Element)parser.parse("(if (== 5 5) 1 0)")).eval(env));
         Assert.assertEquals(0d, ((Element)parser.parse("(if (== 5.1 5) 1 0)")).eval(env));
     }
 
     @Test
-    public void testGreat() throws EOFException, ParserException {
+    public void testGreat() throws Throwable {
         Assert.assertEquals(1.0d, ((Element)parser.parse("(if (> 5.1 5) 1 0)")).eval(env));
         Assert.assertEquals(0d, ((Element)parser.parse("(if (> 5.1 5.1) 1 0)")).eval(env));
         Assert.assertEquals(0d, ((Element)parser.parse("(if (> 5 5.1) 1 0)")).eval(env));
     }
 
     @Test
-    public void testLess() throws EOFException, ParserException {
+    public void testLess() throws Throwable {
         Assert.assertEquals(1.0d, ((Element)parser.parse("(if (< 3.14 3.15) 1 0)")).eval(env));
         Assert.assertEquals(0d, ((Element)parser.parse("(if (< 3.14 3.14) 1 0)")).eval(env));
         Assert.assertEquals(0d, ((Element)parser.parse("(if (> 5 5.1) 1 0)")).eval(env));

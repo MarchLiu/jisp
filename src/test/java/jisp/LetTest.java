@@ -31,7 +31,7 @@ public class LetTest {
     }
 
     @Test
-    public void testLet() throws EOFException, ParserException {
+    public void testLet() throws Throwable {
         Assert.assertEquals(6.28, env.eval(parser.parse("(let (pi 3.14 step 2) (* pi step))")));
     }
 }

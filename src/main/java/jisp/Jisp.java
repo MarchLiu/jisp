@@ -46,11 +46,11 @@ public class Jisp extends Env {
         return parser;
     }
 
-    public Object read(String source) throws EOFException {
+    public Object read(String source) throws Throwable {
         return parser.parse(source);
     }
 
-    public Object parse(String source) throws EOFException, ParserException {
+    public Object parse(String source) throws Throwable {
         Object element = read(source);
         return this.eval(element);
     }

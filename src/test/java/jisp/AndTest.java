@@ -39,7 +39,7 @@ public class AndTest {
     }
 
     @Test
-    public void testXAndY() throws EOFException, ParserException {
+    public void testXAndY() throws Throwable {
         Assert.assertEquals(true, env.eval(parser.parse("(and (> 1 0) (> 2 1))")));
         Assert.assertEquals(false, env.eval(parser.parse("(and (> 1 0) (< 2 1))")));
         Assert.assertEquals(false, env.eval(parser.parse("(and (> 0 0) (> 2 1))")));

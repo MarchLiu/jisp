@@ -17,14 +17,14 @@ import java.io.EOFException;
  */
 public class StringTest {
     @Test
-    public void testSimple() throws EOFException {
+    public void testSimple() throws Throwable {
         var parser = new Parser();
         var state = new TxtState("\"this is a string\"");
         Assert.assertEquals(parser.parse(state), "this is a string");
     }
 
     @Test
-    public void testEscape() throws EOFException {
+    public void testEscape() throws Throwable {
         var parser = new Parser();
         var state = new TxtState("\"this is a string what is \\\"I'm a string\\\"\"");
         Assert.assertEquals(parser.parse(state), "this is a string what is \"I'm a string\"");

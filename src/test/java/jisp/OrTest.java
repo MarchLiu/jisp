@@ -39,7 +39,7 @@ public class OrTest {
     }
 
     @Test
-    public void testXOrY() throws EOFException, ParserException {
+    public void testXOrY() throws Throwable {
         Assert.assertEquals(true, env.eval(parser.parse("(or (> 1 0) (> 2 1))")));
         Assert.assertEquals(true, env.eval(parser.parse("(or (> 1 0) (< 2 1))")));
         Assert.assertEquals(true, env.eval(parser.parse("(or (> 0 0) (> 2 1))")));

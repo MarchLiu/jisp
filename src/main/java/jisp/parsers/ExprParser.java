@@ -26,7 +26,7 @@ public class ExprParser implements Parsec<Character, Object> {
             between(ch('('), ch(')'), sepBy1(elementParser, skip))
                     .bind(values -> pack(new Expression(values)));
     @Override
-    public Object parse(State<Character> s) throws EOFException, ParsecException {
+    public Object parse(State<Character> s) throws Throwable {
         return parser.parse(s);
     }
 }

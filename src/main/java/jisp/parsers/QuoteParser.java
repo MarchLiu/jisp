@@ -19,7 +19,7 @@ import static jaskell.parsec.common.Txt.ch;
  */
 public class QuoteParser implements Parsec<Character, Object> {
     @Override
-    public Object parse(State<Character> s) throws EOFException, ParsecException {
+    public Object parse(State<Character> s) throws Throwable {
         var parser = new Parser();
         var psc = ch('\'').then(parser).bind(value -> pack(new Quote(value)));
         return psc.parse(s);

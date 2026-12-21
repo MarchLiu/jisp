@@ -27,7 +27,7 @@ public class ExpressionTest {
     }
 
     @Test
-    public void testAdd() throws EOFException, ParserException {
+    public void testAdd() throws Throwable {
         var source = "(+ 1 2 3)";
         var state = new TxtState(source);
         var parser = new Parser();
@@ -38,7 +38,7 @@ public class ExpressionTest {
     }
 
     @Test
-    public void testProduct() throws EOFException, ParserException {
+    public void testProduct() throws Throwable {
         String source = "(* 1 2 3)";
         var state = new TxtState(source);
         Parser parser = new Parser();
@@ -49,7 +49,7 @@ public class ExpressionTest {
     }
 
     @Test
-    public void testPloy() throws EOFException, ParserException {
+    public void testPloy() throws Throwable {
         String source = "(* 5 (+ 2 3))";
         var state = new TxtState(source);
         Parser parser = new Parser();
@@ -60,7 +60,7 @@ public class ExpressionTest {
     }
 
     @Test
-    public void testMorePloy() throws EOFException, ParserException {
+    public void testMorePloy() throws Throwable {
         String source = "(* (* 3 3) (+ 2 3))";
         var state = new TxtState(source);
         Parser parser = new Parser();

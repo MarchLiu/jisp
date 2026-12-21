@@ -39,7 +39,7 @@ public class StringParser implements Parsec<Character, Object> {
             many(choice(character, escapeCharacter))).bind(joining());
 
     @Override
-    public Object parse(State<Character> s) throws EOFException, ParsecException {
+    public Object parse(State<Character> s) throws Throwable {
         return parser.parse(s);
     }
 }

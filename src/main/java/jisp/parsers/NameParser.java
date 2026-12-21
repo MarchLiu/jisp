@@ -26,7 +26,7 @@ public class NameParser implements Parsec<Character, Object> {
             .bind(name -> pack(new Name(name)));
 
     @Override
-    public Name parse(State<Character> s) throws EOFException, ParsecException {
+    public Name parse(State<Character> s) throws Throwable {
         return parser.parse(s);
     }
 }

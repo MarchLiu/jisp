@@ -28,13 +28,13 @@ public class DefTest {
     private final Parser parser = new Parser();
 
     @Test
-    public void testBasic() throws EOFException, ParserException {
+    public void testBasic() throws Throwable {
         parse("(def pi 3.14)");
         Object result = parse("(* pi 2)");
         Assert.assertEquals(6.28d, result);
     }
 
-    public Object parse(String source) throws EOFException, ParserException {
+    public Object parse(String source) throws Throwable {
         Object ast =  parser.parse(source);
         if (ast instanceof Element){
             return ((Element) ast).eval(env);
