@@ -96,3 +96,10 @@ fabric.properties
 
 # Android studio 3.1+ serialized cache file
 .idea/caches/build_file_checksums.ser
+
+# Local build/cache dirs
+.m2repo/
+.bloop/
+.metals/
+.vscode/
+target/
