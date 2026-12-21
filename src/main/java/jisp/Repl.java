@@ -38,6 +38,11 @@ public class Repl {
             System.out.print(prmt);
             BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
             String line = reader.readLine();
+            if (line == null) {
+                // stdin closed (EOF): exit gracefully instead of looping forever
+                System.out.println("bye");
+                return;
+            }
             try {
                 Object data = jisp.read(line);
                 if(data instanceof Element) {
