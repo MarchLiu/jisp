@@ -18,7 +18,7 @@ import java.io.EOFException;
 public class QuoteTest {
     private final Jisp jisp = new Jisp();
     @Test
-    public void testQuote() throws Throwable {
+    public void testQuote() throws Exception {
         Assert.assertTrue(jisp.read("'(+ 2 3)") instanceof Quote);
         Assert.assertTrue(jisp.parse("'(+ 2 3)") instanceof Expression);
         Assert.assertEquals(5.0, jisp.eval(jisp.parse("'(+ 2 3)")));

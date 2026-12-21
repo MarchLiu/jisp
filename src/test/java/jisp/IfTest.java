@@ -2,7 +2,6 @@ package jisp;
 
 import jaskell.parsec.common.TxtState;
 import jisp.ast.*;
-import jisp.parsers.Parser;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -18,7 +17,7 @@ import java.io.EOFException;
  */
 public class IfTest {
     private final Env env;
-    private final Parser parser = new Parser();
+    private final Jisp jisp = new Jisp();
 
     public IfTest() {
         env = new Env();
@@ -38,22 +37,22 @@ public class IfTest {
     }
 
     @Test
-    public void testEquals() throws Throwable {
-        Assert.assertEquals(1.0d, ((Element)parser.parse("(if (== 5 5) 1 0)")).eval(env));
-        Assert.assertEquals(0d, ((Element)parser.parse("(if (== 5.1 5) 1 0)")).eval(env));
+    public void testEquals() throws Exception {
+        Assert.assertEquals(1.0d, ((Element)jisp.read("(if (== 5 5) 1 0)")).eval(env));
+        Assert.assertEquals(0d, ((Element)jisp.read("(if (== 5.1 5) 1 0)")).eval(env));
     }
 
     @Test
-    public void testGreat() throws Throwable {
-        Assert.assertEquals(1.0d, ((Element)parser.parse("(if (> 5.1 5) 1 0)")).eval(env));
-        Assert.assertEquals(0d, ((Element)parser.parse("(if (> 5.1 5.1) 1 0)")).eval(env));
-        Assert.assertEquals(0d, ((Element)parser.parse("(if (> 5 5.1) 1 0)")).eval(env));
+    public void testGreat() throws Exception {
+        Assert.assertEquals(1.0d, ((Element)jisp.read("(if (> 5.1 5) 1 0)")).eval(env));
+        Assert.assertEquals(0d, ((Element)jisp.read("(if (> 5.1 5.1) 1 0)")).eval(env));
+        Assert.assertEquals(0d, ((Element)jisp.read("(if (> 5 5.1) 1 0)")).eval(env));
     }
 
     @Test
-    public void testLess() throws Throwable {
-        Assert.assertEquals(1.0d, ((Element)parser.parse("(if (< 3.14 3.15) 1 0)")).eval(env));
-        Assert.assertEquals(0d, ((Element)parser.parse("(if (< 3.14 3.14) 1 0)")).eval(env));
-        Assert.assertEquals(0d, ((Element)parser.parse("(if (> 5 5.1) 1 0)")).eval(env));
+    public void testLess() throws Exception {
+        Assert.assertEquals(1.0d, ((Element)jisp.read("(if (< 3.14 3.15) 1 0)")).eval(env));
+        Assert.assertEquals(0d, ((Element)jisp.read("(if (< 3.14 3.14) 1 0)")).eval(env));
+        Assert.assertEquals(0d, ((Element)jisp.read("(if (> 5 5.1) 1 0)")).eval(env));
     }
 }

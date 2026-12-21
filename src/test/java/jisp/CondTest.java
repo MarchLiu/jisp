@@ -1,7 +1,6 @@
 package jisp;
 
 import jisp.ast.*;
-import jisp.parsers.Parser;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -16,7 +15,7 @@ import java.io.EOFException;
  */
 public class CondTest {
     private final Env env;
-    private final Parser parser = new Parser();
+    private final Jisp jisp = new Jisp();
 
     public CondTest() {
         env = new Env();
@@ -36,18 +35,18 @@ public class CondTest {
     }
 
     @Test
-    public void testEquals() throws Throwable {
-        Assert.assertEquals(1.0d, ((Element)parser.parse("(cond (== 5 5) 1 0)")).eval(env));
+    public void testEquals() throws Exception {
+        Assert.assertEquals(1.0d, ((Element)jisp.read("(cond (== 5 5) 1 0)")).eval(env));
         Assert.assertEquals(6.28d,
-                env.eval(parser.parse("(cond (== 5.1 5) 1 (!= 3.14 3.14) 2 (* 2 3.14))")));
+                env.eval(jisp.read("(cond (== 5.1 5) 1 (!= 3.14 3.14) 2 (* 2 3.14))")));
     }
 
     @Test
-    public void testGreat() throws Throwable {
-        Assert.assertEquals(25.0d, ((Element)parser.parse("(cond (> 5.1 5) (* 5 5) 0)")).eval(env));
+    public void testGreat() throws Exception {
+        Assert.assertEquals(25.0d, ((Element)jisp.read("(cond (> 5.1 5) (* 5 5) 0)")).eval(env));
         Assert.assertEquals(25.5d,
-                env.eval(parser.parse("(cond (> 5.1 5.1) (* 5.1 5.1) (> 5.1 5) (* 5.1 5) 0)")));
-        Assert.assertEquals(0d, ((Element)parser.parse("(cond (> 5 5.1) 1 (== 5 5) 0)")).eval(env));
+                env.eval(jisp.read("(cond (> 5.1 5.1) (* 5.1 5.1) (> 5.1 5) (* 5.1 5) 0)")));
+        Assert.assertEquals(0d, ((Element)jisp.read("(cond (> 5 5.1) 1 (== 5 5) 0)")).eval(env));
     }
 
 }
