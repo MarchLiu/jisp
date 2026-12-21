@@ -103,3 +103,6 @@ fabric.properties
 .metals/
 .vscode/
 target/
+
+# Agent metadata
+.cybernetics/
